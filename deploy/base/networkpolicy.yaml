@@ -104,6 +104,17 @@ spec:
       ports:
         - port: 5432
           protocol: TCP
+    # The CloudNativePG operator reads instance status and upgrades instances on 8000.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cnpg-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: cloudnative-pg
+      ports:
+        - port: 8000
+          protocol: TCP
 ---
 # Allow CloudNativePG instance pods to reach the Kubernetes API server
 # and peer pods. The CNPG manager communicates with the API server for
